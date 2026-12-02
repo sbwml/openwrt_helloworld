@@ -13,10 +13,10 @@ s:appendTemplate("/app_update/app_version", {com = com})
 o = s:option(Value, "gh_proxy_url", translate("GitHub Proxy"), translate("Use GitHub instead of proxy nodes for component updates."))
 o.default = ""
 o:value("", translate("Close(Not use)"))
-o:value("https://gh-proxy.org/", "gh-proxy.org")
-o:value("https://v4.gh-proxy.org/", "v4.gh-proxy.org")
-o:value("https://cdn.gh-proxy.org/", "cdn.gh-proxy.org")
-o:value("https://ghfast.top/", "ghfast.top")
+o:value("https://gh-proxy.org")
+o:value("https://v4.gh-proxy.org")
+o:value("https://cdn.gh-proxy.org")
+o:value("https://ghfast.top")
 
 for _, k in ipairs(com.order) do
 	local v = com[k]
