@@ -1,8 +1,8 @@
 diff --git a/luci-app-ssr-plus/Makefile b/luci-app-ssr-plus/Makefile
-index aba0a31..ff8efaa 100644
+index 4753eaa..dd99fac 100644
 --- a/luci-app-ssr-plus/Makefile
 +++ b/luci-app-ssr-plus/Makefile
-@@ -54,6 +54,7 @@ LUCI_DEPENDS:= \
+@@ -55,6 +55,7 @@ LUCI_DEPENDS:= \
  
  
  define Package/$(PKG_NAME)/config
@@ -10,7 +10,7 @@ index aba0a31..ff8efaa 100644
  
  choice
  	prompt "Transparent Proxy Backend"
-@@ -169,6 +170,7 @@ config PACKAGE_$(PKG_NAME)_INCLUDE_ShadowsocksR_Libev_Server
+@@ -177,6 +178,7 @@ config PACKAGE_$(PKG_NAME)_INCLUDE_ShadowsocksR_Libev_Server
  	bool "Include ShadowsocksR Libev Server"
  	default n
  
