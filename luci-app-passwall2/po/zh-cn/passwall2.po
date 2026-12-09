@@ -773,7 +773,7 @@ msgstr "指定用户(UID)将直接连接（不进入核心）。"
 msgid "Direct Group"
 msgstr "直连组(GID)"
 
-msgid "The specified groups ip addresses will connect directly (not entering the core)."
+msgid "The specified groups will connect directly (not entering the core)."
 msgstr "指定组(GID)将直接连接（不进入核心）。"
 
 msgid "Sniffing"

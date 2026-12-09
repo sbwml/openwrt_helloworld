@@ -781,7 +781,7 @@ msgstr "کاربران مشخص‌شده به‌طور مستقیم متصل خ�
 msgid "Direct Group"
 msgstr "گروه دایرکت"
 
-msgid "The specified groups ip addresses will connect directly (not entering the core)."
+msgid "The specified groups will connect directly (not entering the core)."
 msgstr "آدرس‌های IP گروه‌های مشخص‌شده به‌صورت مستقیم متصل خواهند شد (بدون ورود به هسته)."
 
 msgid "Sniffing"

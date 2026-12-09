@@ -199,7 +199,7 @@ end
 
 local groups = api.split(sys.exec('cut -d: -f1 /etc/group | grep -E -v "root"') or {}, "\n")
 if #groups > 0 then
-	o = s:option(MultiValue, "direct_groups", translate("Direct Group"), "<font color='red'>" .. translate("The specified groups ip addresses will connect directly (not entering the core).") .. "</font>")
+	o = s:option(MultiValue, "direct_groups", translate("Direct Group"), "<font color='red'>" .. translate("The specified groups will connect directly (not entering the core).") .. "</font>")
 	for i, v in ipairs(groups) do
 		o:value(v)
 	end

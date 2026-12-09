@@ -782,7 +782,7 @@ msgstr "Указанные пользователи будут подключа�
 msgid "Direct Group"
 msgstr "Прямая Группа"
 
-msgid "The specified groups ip addresses will connect directly (not entering the core)."
+msgid "The specified groups will connect directly (not entering the core)."
 msgstr "IP-адреса указанных групп будут подключаться напрямую (не проходя через ядро)."
 
 msgid "Sniffing"
