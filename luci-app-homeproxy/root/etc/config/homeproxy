@@ -52,6 +52,14 @@ config homeproxy 'control'
 	list wan_proxy_ipv6_ips '2001:b28:f23f::/48'
 	list wan_proxy_ipv6_ips '2a0a:f280::/32'
 
+# config lan_node_rule
+# 	option label 'Example'
+# 	option enabled '1'
+# 	list ipv4_addrs '192.168.1.100'
+# 	list ipv6_addrs 'fd00::100'
+# 	list mac_addrs '00:11:22:33:44:55'
+# 	option node 'nil'
+
 config homeproxy 'routing'
 	option sniff_override '1'
 	option default_outbound 'direct-out'

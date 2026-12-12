@@ -3,7 +3,7 @@
 {%-
 import { readfile } from 'fs';
 import { cursor } from 'uci';
-import { isEmpty } from '/etc/homeproxy/scripts/homeproxy.uc';
+import { collectLanNodeRules, isEmpty } from '/etc/homeproxy/scripts/homeproxy.uc';
 
 const fw4 = require('fw4');
 
@@ -106,6 +106,11 @@ const control_info = {};
 
 for (let i in control_options)
 	control_info[i] = uci.get(cfgname, 'control', i);
+
+const lan_node_info = collectLanNodeRules(uci, cfgname);
+const lan_proxy_ipv4_ips = uniq([ ...(control_info.lan_proxy_ipv4_ips || []), ...lan_node_info.all_ipv4 ]),
+      lan_proxy_ipv6_ips = uniq([ ...(control_info.lan_proxy_ipv6_ips || []), ...lan_node_info.all_ipv6 ]),
+      lan_proxy_mac_addrs = uniq([ ...(control_info.lan_proxy_mac_addrs || []), ...lan_node_info.all_mac ]);
 
 const dns_redirect = uci.get(cfgname, 'infra', 'dns_redirect') || '1';
 const dns_hijacked = uci.get('dhcp', '@dnsmasq[0]', 'dns_redirect') || '0',
@@ -266,6 +271,11 @@ chain dstnat {
 {# TCP redirect #}
 {% if (match(proxy_mode, /redirect/)): %}
 chain homeproxy_redirect_proxy {
+{% for (let grp in lan_node_info.mac_groups): %}
+{% if (grp.redirect_port): %}
+	meta l4proto tcp ether saddr {{ array_to_nftarr(grp.mac_addrs) }} counter redirect to :{{ grp.redirect_port }}
+{% endif %}
+{% endfor %}
 	meta l4proto tcp counter redirect to :{{ redirect_port }}
 }
 
@@ -283,14 +293,14 @@ chain homeproxy_redirect_lanac {
 	meta mark {{ self_mark }} counter return
 
 	{% if (control_info.lan_proxy_mode === 'listed_only'): %}
-	{% if (!isEmpty(control_info.lan_proxy_ipv4_ips)): %}
-	ip saddr {{ array_to_nftarr(control_info.lan_proxy_ipv4_ips) }} counter goto homeproxy_redirect
+	{% if (!isEmpty(lan_proxy_ipv4_ips)): %}
+	ip saddr {{ array_to_nftarr(lan_proxy_ipv4_ips) }} counter goto homeproxy_redirect
 	{% endif /* lan_proxy_ipv4_ips */ %}
-	{% for (let ipv6 in control_info.lan_proxy_ipv6_ips): %}
+	{% for (let ipv6 in lan_proxy_ipv6_ips): %}
 	ip6 saddr {{ resolve_ipv6(ipv6) }} counter goto homeproxy_redirect
 	{% endfor /* lan_proxy_ipv6_ips */ %}
-	{% if (!isEmpty(control_info.lan_proxy_mac_addrs)): %}
-	ether saddr {{ array_to_nftarr(control_info.lan_proxy_mac_addrs) }} counter goto homeproxy_redirect
+	{% if (!isEmpty(lan_proxy_mac_addrs)): %}
+	ether saddr {{ array_to_nftarr(lan_proxy_mac_addrs) }} counter goto homeproxy_redirect
 	{% endif /* lan_proxy_mac_addrs */ %}
 	{% elif (control_info.lan_proxy_mode === 'except_listed'): %}
 	{% if (!isEmpty(control_info.lan_direct_ipv4_ips)): %}
@@ -378,6 +388,14 @@ chain homeproxy_output_redir {
 {# UDP tproxy #}
 {% if (match(proxy_mode, /tproxy/) && (outbound_udp_node !== 'nil' || routing_mode === 'custom')): %}
 chain homeproxy_mangle_tproxy {
+{% for (let grp in lan_node_info.mac_groups): %}
+{% if (grp.tproxy_port): %}
+	meta l4proto udp ether saddr {{ array_to_nftarr(grp.mac_addrs) }} meta mark set {{ tproxy_mark }} tproxy ip to 127.0.0.1:{{ grp.tproxy_port }} counter accept
+	{% if (ipv6_support === '1'): %}
+	meta l4proto udp ether saddr {{ array_to_nftarr(grp.mac_addrs) }} meta mark set {{ tproxy_mark }} tproxy ip6 to [::1]:{{ grp.tproxy_port }} counter accept
+	{% endif %}
+{% endif %}
+{% endfor %}
 	meta l4proto udp meta mark set {{ tproxy_mark }} tproxy ip to 127.0.0.1:{{ tproxy_port }} counter accept
 	{% if (ipv6_support === '1'): %}
 	meta l4proto udp meta mark set {{ tproxy_mark }} tproxy ip6 to [::1]:{{ tproxy_port }} counter accept
@@ -406,14 +424,14 @@ chain homeproxy_mangle_lanac {
 	meta mark {{ self_mark }} counter return
 
 	{% if (control_info.lan_proxy_mode === 'listed_only'): %}
-	{% if (!isEmpty(control_info.lan_proxy_ipv4_ips)): %}
-	ip saddr {{ array_to_nftarr(control_info.lan_proxy_ipv4_ips) }} counter goto homeproxy_mangle_prerouting
+	{% if (!isEmpty(lan_proxy_ipv4_ips)): %}
+	ip saddr {{ array_to_nftarr(lan_proxy_ipv4_ips) }} counter goto homeproxy_mangle_prerouting
 	{% endif /* lan_proxy_ipv4_ips */ %}
-	{% for (let ipv6 in control_info.lan_proxy_ipv6_ips): %}
+	{% for (let ipv6 in lan_proxy_ipv6_ips): %}
 	ip6 saddr {{ resolve_ipv6(ipv6) }} counter goto homeproxy_mangle_prerouting
 	{% endfor /* lan_proxy_ipv6_ips */ %}
-	{% if (!isEmpty(control_info.lan_proxy_mac_addrs)): %}
-	ether saddr {{ array_to_nftarr(control_info.lan_proxy_mac_addrs) }} counter goto homeproxy_mangle_prerouting
+	{% if (!isEmpty(lan_proxy_mac_addrs)): %}
+	ether saddr {{ array_to_nftarr(lan_proxy_mac_addrs) }} counter goto homeproxy_mangle_prerouting
 	{% endif /* lan_proxy_mac_addrs */ %}
 	{% elif (control_info.lan_proxy_mode === 'except_listed'): %}
 	{% if (!isEmpty(control_info.lan_direct_ipv4_ips)): %}
@@ -552,14 +570,14 @@ chain homeproxy_mangle_lanac {
 	{% endif %}
 
 	{% if (control_info.lan_proxy_mode === 'listed_only'): %}
-	{% if (!isEmpty(control_info.lan_proxy_ipv4_ips)): %}
-	ip saddr {{ array_to_nftarr(control_info.lan_proxy_ipv4_ips) }} counter goto homeproxy_mangle_tun
+	{% if (!isEmpty(lan_proxy_ipv4_ips)): %}
+	ip saddr {{ array_to_nftarr(lan_proxy_ipv4_ips) }} counter goto homeproxy_mangle_tun
 	{% endif /* lan_proxy_ipv4_ips */ %}
-	{% for (let ipv6 in control_info.lan_proxy_ipv6_ips): %}
+	{% for (let ipv6 in lan_proxy_ipv6_ips): %}
 	ip6 saddr {{ resolve_ipv6(ipv6) }} counter goto homeproxy_mangle_tun
 	{% endfor /* lan_proxy_ipv6_ips */ %}
-	{% if (!isEmpty(control_info.lan_proxy_mac_addrs)): %}
-	ether saddr {{ array_to_nftarr(control_info.lan_proxy_mac_addrs) }} counter goto homeproxy_mangle_tun
+	{% if (!isEmpty(lan_proxy_mac_addrs)): %}
+	ether saddr {{ array_to_nftarr(lan_proxy_mac_addrs) }} counter goto homeproxy_mangle_tun
 	{% endif /* lan_proxy_mac_addrs */ %}
 	{% elif (control_info.lan_proxy_mode === 'except_listed'): %}
 	{% if (!isEmpty(control_info.lan_direct_ipv4_ips)): %}

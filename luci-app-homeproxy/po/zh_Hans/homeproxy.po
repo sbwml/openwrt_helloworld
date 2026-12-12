@@ -77,6 +77,10 @@ msgstr "新增 DNS 规则"
 msgid "Add a DNS server"
 msgstr "新增 DNS 服务器"
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+msgid "Add a designated node rule"
+msgstr "新增指定节点规则"
+
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Add a node"
 msgstr "新增节点"
@@ -272,6 +276,12 @@ msgstr "绑定接口"
 msgid ""
 "Bind outbound traffic to specific interface. Leave empty to auto detect."
 msgstr "绑定出站流量至指定端口。留空自动检测。"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1469
+msgid ""
+"Bind specific LAN devices to use a designated proxy node instead of the main "
+"node while following the current routing mode rules."
+msgstr "为指定局域网设备绑定特定的代理节点，替代主节点处理代理流量，同时保持当前路由模式的分流规则。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:623
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1112
@@ -510,6 +520,14 @@ msgstr "默认包封装格式"
 #: htdocs/luci-static/resources/view/homeproxy/server.js:643
 msgid "Default server name"
 msgstr "默认服务器名称"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1468
+msgid "Designated node policy"
+msgstr "指定节点策略"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+msgid "Designated node rule"
+msgstr "指定节点规则"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:370
 #: htdocs/luci-static/resources/view/homeproxy/client.js:472
@@ -1120,6 +1138,10 @@ msgstr "IP 版本"
 msgid "IPv4"
 msgstr "IPv4"
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1491
+msgid "IPv4 IP-s"
+msgstr "IPv4 地址"
+
 #: htdocs/luci-static/resources/homeproxy.js:20
 msgid "IPv4 only"
 msgstr "仅 IPv4"
@@ -1128,6 +1150,10 @@ msgstr "仅 IPv4"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid "IPv6"
 msgstr "IPv6"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1493
+msgid "IPv6 IP-s"
+msgstr "IPv6 地址"
 
 #: htdocs/luci-static/resources/homeproxy.js:21
 msgid "IPv6 only"
@@ -1360,6 +1386,10 @@ msgstr "日志文件不存在。"
 #: htdocs/luci-static/resources/view/homeproxy/status.js:184
 msgid "Log is empty."
 msgstr "日志为空。"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1496
+msgid "MAC-s"
+msgstr "MAC 地址"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1014
 msgid "MTU"

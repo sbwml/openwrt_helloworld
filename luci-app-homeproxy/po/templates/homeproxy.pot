@@ -68,6 +68,10 @@ msgstr ""
 msgid "Add a DNS server"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+msgid "Add a designated node rule"
+msgstr ""
+
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Add a node"
 msgstr ""
@@ -260,6 +264,12 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1419
 msgid ""
 "Bind outbound traffic to specific interface. Leave empty to auto detect."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1469
+msgid ""
+"Bind specific LAN devices to use a designated proxy node instead of the main "
+"node while following the current routing mode rules."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:623
@@ -498,6 +508,14 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/server.js:643
 msgid "Default server name"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1468
+msgid "Designated node policy"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+msgid "Designated node rule"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:370
@@ -1097,6 +1115,10 @@ msgstr ""
 msgid "IPv4"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1491
+msgid "IPv4 IP-s"
+msgstr ""
+
 #: htdocs/luci-static/resources/homeproxy.js:20
 msgid "IPv4 only"
 msgstr ""
@@ -1104,6 +1126,10 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:617
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid "IPv6"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1493
+msgid "IPv6 IP-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/homeproxy.js:21
@@ -1330,6 +1356,10 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:184
 msgid "Log is empty."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1496
+msgid "MAC-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1014

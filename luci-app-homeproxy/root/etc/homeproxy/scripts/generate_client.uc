@@ -7,13 +7,13 @@
 
 'use strict';
 
-import { readfile, writefile } from 'fs';
+import { popen, readfile, writefile } from 'fs';
 import { isnan } from 'math';
 import { connect } from 'ubus';
 import { cursor } from 'uci';
 
 import {
-	isEmpty, parseURL, strToBool, strToInt, strToTime,
+	collectLanNodeRules, isEmpty, parseURL, strToBool, strToInt, strToTime,
 	removeBlankAttrs, validation, HP_DIR, RUN_DIR
 } from 'homeproxy';
 
@@ -137,6 +137,7 @@ if (match(proxy_mode, /tun/)) {
 }
 
 const log_level = uci.get(uciconfig, ucimain, 'log_level') || 'warn';
+const lan_node_info = collectLanNodeRules(uci, uciconfig);
 /* UCI config end */
 
 /* Config helper start */
@@ -411,6 +412,59 @@ function generate_sniff_rules() {
 		override_destination: strToBool(sniff_override)
 	}];
 }
+
+function build_mac_ip_map() {
+	const mac_ips = {};
+	const add_ip = (mac, ip) => {
+		if (isEmpty(mac) || isEmpty(ip))
+			return;
+		if (match(ip, /^fe80:/i))
+			return;
+		if (ipv6_support !== '1' && index(ip, ':') !== -1)
+			return;
+		const key = lc(mac);
+		if (!mac_ips[key])
+			mac_ips[key] = [];
+		if (!(ip in mac_ips[key]))
+			push(mac_ips[key], ip);
+	};
+
+	const dhcp_uci = cursor();
+	if (dhcp_uci.load('dhcp')) {
+		dhcp_uci.foreach('dhcp', 'host', (cfg) => {
+			if (isEmpty(cfg.ip) || isEmpty(cfg.mac))
+				return;
+			const macs = (type(cfg.mac) === 'array') ? cfg.mac : split(cfg.mac, /\s+/);
+			for (let m in macs)
+				add_ip(m, cfg.ip);
+		});
+	}
+
+	const leases = readfile('/tmp/dhcp.leases');
+	if (leases) {
+		for (let line in split(trim(leases), /[\r\n]+/)) {
+			const parts = split(trim(line), /\s+/);
+			if (length(parts) >= 3)
+				add_ip(parts[1], parts[2]);
+		}
+	}
+
+	for (let cmd in (ipv6_support === '1') ? ['ip -4 neigh show', 'ip -6 neigh show'] : ['ip -4 neigh show']) {
+		const fd = popen(cmd);
+		if (!fd)
+			continue;
+		for (let line = fd.read('line'); length(line); line = fd.read('line')) {
+			if (match(line, /\b(FAILED|INCOMPLETE)\b/))
+				continue;
+			const m = match(line, /^(\S+)\s+.*\blladdr\s+([0-9a-fA-F:]{17})\b/);
+			if (m)
+				add_ip(m[2], m[1]);
+		}
+		fd.close();
+	}
+
+	return mac_ips;
+}
 /* Config helper end */
 
 const config = {};
@@ -661,6 +715,24 @@ if (match(proxy_mode, /tun/))
 		udp_timeout: strToTime(udp_timeout),
 		stack: tcpip_stack
 	});
+for (let grp in lan_node_info.mac_groups) {
+	if (match(proxy_mode, /redirect/) && grp.redirect_port)
+		push(config.inbounds, {
+			type: 'redirect',
+			tag: grp.redirect_tag,
+			listen: '::',
+			listen_port: grp.redirect_port
+		});
+	if (match(proxy_mode, /tproxy/) && (main_udp_node !== 'nil') && grp.tproxy_port)
+		push(config.inbounds, {
+			type: 'tproxy',
+			tag: grp.tproxy_tag,
+			listen: '::',
+			listen_port: grp.tproxy_port,
+			network: 'udp',
+			udp_timeout: strToTime(udp_timeout)
+		});
+}
 /* Inbound end */
 
 /* Outbound start */
@@ -733,14 +805,42 @@ if (!isEmpty(main_node)) {
 		}
 	}
 
-	for (let i in urltest_nodes) {
-		const urltest_node = uci.get_all(uciconfig, i) || {};
-		if (urltest_node.type === 'wireguard') {
-			push(config.endpoints, generate_endpoint(urltest_node));
-			config.endpoints[length(config.endpoints)-1].tag = 'cfg-' + i + '-out';
+	const added_nodes = {};
+	const push_node_outbound = (nid) => {
+		if (added_nodes[nid])
+			return;
+		added_nodes[nid] = true;
+
+		const node_cfg = uci.get_all(uciconfig, nid) || {};
+		if (isEmpty(node_cfg.type))
+			return;
+
+		if (node_cfg.type === 'wireguard') {
+			push(config.endpoints, generate_endpoint(node_cfg));
+			config.endpoints[length(config.endpoints)-1].tag = 'cfg-' + nid + '-out';
 		} else {
-			push(config.outbounds, generate_outbound(urltest_node));
-			config.outbounds[length(config.outbounds)-1].tag = 'cfg-' + i + '-out';
+			push(config.outbounds, generate_outbound(node_cfg));
+			config.outbounds[length(config.outbounds)-1].tag = 'cfg-' + nid + '-out';
+		}
+	};
+
+	for (let i in urltest_nodes)
+		push_node_outbound(i);
+
+	for (let rule in lan_node_info.rules) {
+		if (rule.node === 'urltest') {
+			push(config.outbounds, {
+				type: 'urltest',
+				tag: rule.target_tag,
+				outbounds: map(rule.urltest_nodes, (k) => `cfg-${k}-out`),
+				interval: strToTime(rule.urltest_interval),
+				tolerance: strToInt(rule.urltest_tolerance),
+				idle_timeout: (strToInt(rule.urltest_interval) > 1800) ? `${rule.urltest_interval * 2}s` : null,
+			});
+			for (let k in rule.urltest_nodes)
+				push_node_outbound(k);
+		} else if (!(rule.target_tag in ['main-out', 'main-udp-out'])) {
+			push_node_outbound(rule.node);
 		}
 	}
 } else if (!isEmpty(default_outbound)) {
@@ -839,6 +939,58 @@ if (!isEmpty(main_node)) {
 			action: 'route',
 			outbound: 'direct-out'
 		});
+
+	/* Designated LAN device rules */
+	if (length(lan_node_info.rules) > 0) {
+		const mac_ip_map = (length(lan_node_info.all_mac) > 0) ? build_mac_ip_map() : {};
+		const mac_group_map = {};
+		for (let grp in lan_node_info.mac_groups)
+			mac_group_map[grp.target_tag] = grp;
+
+		const emitted_mac_groups = {};
+		const fallback_inbounds = match(proxy_mode, /tun/) ? ['tun-in', 'mixed-in'] : ['mixed-in'];
+
+		for (let rule in lan_node_info.rules) {
+			const ip_cidrs = [ ...rule.ipv4_addrs, ...rule.ipv6_addrs ];
+			if (length(ip_cidrs) > 0)
+				push(config.route.rules, {
+					source_ip_cidr: ip_cidrs,
+					action: 'route',
+					outbound: rule.target_tag
+				});
+
+			if (length(rule.mac_addrs) > 0) {
+				if (!emitted_mac_groups[rule.target_tag]) {
+					emitted_mac_groups[rule.target_tag] = true;
+					const grp = mac_group_map[rule.target_tag];
+					const mac_inbounds = [];
+					if (grp?.redirect_port && match(proxy_mode, /redirect/))
+						push(mac_inbounds, grp.redirect_tag);
+					if (grp?.tproxy_port && match(proxy_mode, /tproxy/) && (main_udp_node !== 'nil'))
+						push(mac_inbounds, grp.tproxy_tag);
+					if (length(mac_inbounds) > 0)
+						push(config.route.rules, {
+							inbound: mac_inbounds,
+							action: 'route',
+							outbound: rule.target_tag
+						});
+				}
+
+				const mac_ips = [];
+				for (let mac in rule.mac_addrs)
+					for (let ip in (mac_ip_map[lc(mac)] || []))
+						if (!(ip in mac_ips))
+							push(mac_ips, ip);
+				if (length(mac_ips) > 0)
+					push(config.route.rules, {
+						inbound: fallback_inbounds,
+						source_ip_cidr: mac_ips,
+						action: 'route',
+						outbound: rule.target_tag
+					});
+			}
+		}
+	}
 
 	/* Main UDP out */
 	if (dedicated_udp_node)
