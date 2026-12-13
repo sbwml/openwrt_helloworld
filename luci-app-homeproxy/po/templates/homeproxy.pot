@@ -68,6 +68,10 @@ msgstr ""
 msgid "Add a DNS server"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1480
+msgid "Add a designated node rule"
+msgstr ""
+
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Add a node"
 msgstr ""
@@ -260,6 +264,12 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1419
 msgid ""
 "Bind outbound traffic to specific interface. Leave empty to auto detect."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1469
+msgid ""
+"Bind specific LAN devices to use a designated proxy node instead of the main "
+"node while following the current routing mode rules."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:623
@@ -500,6 +510,14 @@ msgstr ""
 msgid "Default server name"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1468
+msgid "Designated node policy"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1480
+msgid "Designated node rule"
+msgstr ""
+
 #: htdocs/luci-static/resources/view/homeproxy/client.js:370
 #: htdocs/luci-static/resources/view/homeproxy/client.js:472
 #: htdocs/luci-static/resources/view/homeproxy/client.js:690
@@ -509,17 +527,17 @@ msgstr ""
 msgid "Direct"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1520
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1606
 msgid "Direct Domain List"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1434
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1565
 msgid "Direct IPv4 IP-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1437
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1482
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1568
 msgid "Direct IPv6 IP-s"
 msgstr ""
 
@@ -728,6 +746,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:948
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1076
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1335
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1497
 #: htdocs/luci-static/resources/view/homeproxy/server.js:148
 #: htdocs/luci-static/resources/view/homeproxy/server.js:166
 msgid "Enable"
@@ -822,8 +841,9 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1363
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1368
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1371
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1513
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1545
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1534
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1599
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1631
 #: htdocs/luci-static/resources/view/homeproxy/node.js:525
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1215
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1386
@@ -1097,6 +1117,10 @@ msgstr ""
 msgid "IPv4"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1502
+msgid "IPv4 IP-s"
+msgstr ""
+
 #: htdocs/luci-static/resources/homeproxy.js:20
 msgid "IPv4 only"
 msgstr ""
@@ -1104,6 +1128,10 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:617
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid "IPv6"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1506
+msgid "IPv6 IP-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/homeproxy.js:21
@@ -1252,6 +1280,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:943
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1071
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1330
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1492
 #: htdocs/luci-static/resources/view/homeproxy/node.js:457
 #: htdocs/luci-static/resources/view/homeproxy/server.js:160
 msgid "Label"
@@ -1280,6 +1309,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:132
 #: htdocs/luci-static/resources/view/homeproxy/client.js:161
 #: htdocs/luci-static/resources/view/homeproxy/client.js:503
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1526
 msgid "List of nodes to test."
 msgstr ""
 
@@ -1330,6 +1360,10 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/status.js:184
 msgid "Log is empty."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1511
+msgid "MAC-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1014
@@ -1619,6 +1653,7 @@ msgid "No valid share link found."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:425
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1518
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Node"
 msgstr ""
@@ -1853,17 +1888,17 @@ msgid ""
 "default in v2ray and cannot be disabled)."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1488
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1574
 msgid "Proxy Domain List"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1443
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1472
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1558
 msgid "Proxy IPv4 IP-s"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1446
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1475
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1561
 msgid "Proxy IPv6 IP-s"
 msgstr ""
 
@@ -2446,6 +2481,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:138
 #: htdocs/luci-static/resources/view/homeproxy/client.js:167
 #: htdocs/luci-static/resources/view/homeproxy/client.js:536
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1540
 msgid "Test interval"
 msgstr ""
 
@@ -2456,6 +2492,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:144
 #: htdocs/luci-static/resources/view/homeproxy/client.js:173
 #: htdocs/luci-static/resources/view/homeproxy/client.js:552
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1547
 msgid "Test tolerance"
 msgstr ""
 
@@ -2624,12 +2661,14 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:139
 #: htdocs/luci-static/resources/view/homeproxy/client.js:168
 #: htdocs/luci-static/resources/view/homeproxy/client.js:537
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1541
 msgid "The test interval in seconds."
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:145
 #: htdocs/luci-static/resources/view/homeproxy/client.js:174
 #: htdocs/luci-static/resources/view/homeproxy/client.js:553
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1548
 msgid "The test tolerance in milliseconds."
 msgstr ""
 
@@ -2762,12 +2801,14 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:124
 #: htdocs/luci-static/resources/view/homeproxy/client.js:153
 #: htdocs/luci-static/resources/view/homeproxy/client.js:427
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1519
 msgid "URLTest"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:131
 #: htdocs/luci-static/resources/view/homeproxy/client.js:160
 #: htdocs/luci-static/resources/view/homeproxy/client.js:502
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1525
 msgid "URLTest nodes"
 msgstr ""
 
@@ -2918,7 +2959,7 @@ msgstr ""
 msgid "WAN DNS (read from interface)"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1470
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1556
 msgid "WAN IP Policy"
 msgstr ""
 
@@ -3012,6 +3053,7 @@ msgstr ""
 #: htdocs/luci-static/resources/view/homeproxy/client.js:230
 #: htdocs/luci-static/resources/view/homeproxy/client.js:510
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1363
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1534
 #: htdocs/luci-static/resources/view/homeproxy/node.js:525
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1215
 #: htdocs/luci-static/resources/view/homeproxy/server.js:237
@@ -3121,8 +3163,8 @@ msgstr ""
 msgid "valid base64 key with %d characters"
 msgstr ""
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1513
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1545
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1599
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1631
 msgid "valid hostname"
 msgstr ""
 

@@ -228,3 +228,137 @@ export function parseURL(url) {
 	return objurl;
 };
 /* String parser end */
+
+/* LAN node rules helper start */
+function toArray(val) {
+	if (type(val) === 'array')
+		return filter(val, (v) => !isEmpty(v));
+	return !isEmpty(val) ? [val] : [];
+}
+
+export function collectLanNodeRules(uci, uciconfig) {
+	const empty = { rules: [], mac_groups: [], all_ipv4: [], all_ipv6: [], all_mac: [] };
+	const routing_mode = uci.get(uciconfig, 'config', 'routing_mode') || 'bypass_mainland_china';
+	if (!(routing_mode in ['gfwlist', 'bypass_mainland_china', 'proxy_mainland_china']))
+		return empty;
+
+	const main_node = uci.get(uciconfig, 'config', 'main_node') || 'nil';
+	if (isEmpty(main_node))
+		return empty;
+
+	const main_udp_node = uci.get(uciconfig, 'config', 'main_udp_node') || 'nil',
+	      dedicated_udp_node = !isEmpty(main_udp_node) && !(main_udp_node in ['same', main_node]),
+	      proxy_mode = uci.get(uciconfig, 'config', 'proxy_mode') || 'redirect_tproxy',
+	      ipv6_support = uci.get(uciconfig, 'config', 'ipv6_support') || '0';
+
+	const need_redirect = match(proxy_mode, /redirect/) != null,
+	      need_tproxy = match(proxy_mode, /tproxy/) != null && main_udp_node !== 'nil';
+
+	const used_ports = {};
+	for (let opt in ['mixed_port', 'redirect_port', 'tproxy_port', 'dns_port']) {
+		let p = strToInt(uci.get(uciconfig, 'infra', opt));
+		if (p)
+			used_ports['' + p] = true;
+	}
+	uci.foreach(uciconfig, 'server', (s) => {
+		let p = strToInt(s.port);
+		if (p)
+			used_ports['' + p] = true;
+	});
+
+	let next_port = 5340;
+	const allocPort = () => {
+		while (used_ports['' + next_port])
+			next_port++;
+		used_ports['' + next_port] = true;
+		return next_port++;
+	};
+
+	const isValidNode = (nid) => {
+		if (isEmpty(nid) || nid === 'urltest')
+			return false;
+		const ncfg = uci.get_all(uciconfig, nid);
+		return (type(ncfg) === 'object' && !isEmpty(ncfg.type));
+	};
+
+	const rules = [],
+	      mac_groups = [],
+	      mac_group_idx = {},
+	      all_ipv4 = [],
+	      all_ipv6 = [],
+	      all_mac = [];
+
+	uci.foreach(uciconfig, 'lan_node_rule', (cfg) => {
+		if (cfg.enabled !== '1')
+			return;
+
+		let target_tag, urltest_nodes = [];
+		if (cfg.node === 'urltest') {
+			urltest_nodes = filter(toArray(cfg.urltest_nodes), isValidNode);
+			if (length(urltest_nodes) === 0)
+				return;
+			target_tag = `cfg-${cfg['.name']}-out`;
+		} else {
+			if (!isValidNode(cfg.node))
+				return;
+			if (cfg.node === main_node)
+				target_tag = 'main-out';
+			else if (dedicated_udp_node && cfg.node === main_udp_node)
+				target_tag = 'main-udp-out';
+			else
+				target_tag = `cfg-${cfg.node}-out`;
+		}
+
+		const ipv4_addrs = toArray(cfg.ipv4_addrs),
+		      ipv6_addrs = (ipv6_support === '1') ? toArray(cfg.ipv6_addrs) : [],
+		      mac_addrs = toArray(cfg.mac_addrs);
+
+		if (length(ipv4_addrs) === 0 && length(ipv6_addrs) === 0 && length(mac_addrs) === 0)
+			return;
+
+		push(rules, {
+			name: cfg['.name'],
+			node: cfg.node,
+			target_tag,
+			urltest_nodes,
+			urltest_interval: cfg.urltest_interval,
+			urltest_tolerance: cfg.urltest_tolerance,
+			ipv4_addrs,
+			ipv6_addrs,
+			mac_addrs
+		});
+
+		for (let ip in ipv4_addrs)
+			push(all_ipv4, ip);
+		for (let ip in ipv6_addrs)
+			push(all_ipv6, ip);
+		for (let mac in mac_addrs) {
+			push(all_mac, mac);
+
+			let gidx = mac_group_idx[target_tag];
+			if (gidx == null) {
+				gidx = length(mac_groups);
+				mac_group_idx[target_tag] = gidx;
+				push(mac_groups, {
+					target_tag,
+					redirect_port: need_redirect ? allocPort() : null,
+					redirect_tag: need_redirect ? `redirect-lan-${gidx}-in` : null,
+					tproxy_port: need_tproxy ? allocPort() : null,
+					tproxy_tag: need_tproxy ? `tproxy-lan-${gidx}-in` : null,
+					mac_addrs: []
+				});
+			}
+			if (!(mac in mac_groups[gidx].mac_addrs))
+				push(mac_groups[gidx].mac_addrs, mac);
+		}
+	});
+
+	return {
+		rules,
+		mac_groups,
+		all_ipv4: uniq(all_ipv4),
+		all_ipv6: uniq(all_ipv6),
+		all_mac: uniq(all_mac)
+	};
+};
+/* LAN node rules helper end */

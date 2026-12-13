@@ -30,8 +30,8 @@ msgid ""
 "<code>%s</code> will be temporarily overwritten to <code>%s</code> after 50 "
 "triggers in 30s if not enabled."
 msgstr ""
-"<code>%s</code> 在未启用的情况下，50 次触发后会在 30 秒内临时覆盖为 <code>"
-"%s</code>。"
+"<code>%s</code> 在未启用的情况下，50 次触发后会在 30 秒内临时覆盖为 "
+"<code>%s</code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1170
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1189
@@ -76,6 +76,10 @@ msgstr "新增 DNS 规则"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:939
 msgid "Add a DNS server"
 msgstr "新增 DNS 服务器"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1480
+msgid "Add a designated node rule"
+msgstr "新增指定节点规则"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Add a node"
@@ -272,6 +276,14 @@ msgstr "绑定接口"
 msgid ""
 "Bind outbound traffic to specific interface. Leave empty to auto detect."
 msgstr "绑定出站流量至指定端口。留空自动检测。"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1469
+msgid ""
+"Bind specific LAN devices to use a designated proxy node instead of the main "
+"node while following the current routing mode rules."
+msgstr ""
+"为指定局域网设备绑定特定的代理节点，替代主节点处理代理流量，同时保持当前路由"
+"模式的分流规则。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:623
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1112
@@ -511,6 +523,14 @@ msgstr "默认包封装格式"
 msgid "Default server name"
 msgstr "默认服务器名称"
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1468
+msgid "Designated node policy"
+msgstr "指定节点策略"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1480
+msgid "Designated node rule"
+msgstr "指定节点规则"
+
 #: htdocs/luci-static/resources/view/homeproxy/client.js:370
 #: htdocs/luci-static/resources/view/homeproxy/client.js:472
 #: htdocs/luci-static/resources/view/homeproxy/client.js:690
@@ -520,17 +540,17 @@ msgstr "默认服务器名称"
 msgid "Direct"
 msgstr "直连"
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1520
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1606
 msgid "Direct Domain List"
 msgstr "直连域名列表"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1434
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1479
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1565
 msgid "Direct IPv4 IP-s"
 msgstr "直连 IPv4 地址"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1437
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1482
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1568
 msgid "Direct IPv6 IP-s"
 msgstr "直连 IPv6 地址"
 
@@ -749,6 +769,7 @@ msgstr "Email"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:948
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1076
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1335
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1497
 #: htdocs/luci-static/resources/view/homeproxy/server.js:148
 #: htdocs/luci-static/resources/view/homeproxy/server.js:166
 msgid "Enable"
@@ -845,8 +866,9 @@ msgstr "错误"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1363
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1368
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1371
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1513
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1545
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1534
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1599
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1631
 #: htdocs/luci-static/resources/view/homeproxy/node.js:525
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1215
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1386
@@ -1120,6 +1142,10 @@ msgstr "IP 版本"
 msgid "IPv4"
 msgstr "IPv4"
 
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1502
+msgid "IPv4 IP-s"
+msgstr "IPv4 地址"
+
 #: htdocs/luci-static/resources/homeproxy.js:20
 msgid "IPv4 only"
 msgstr "仅 IPv4"
@@ -1128,6 +1154,10 @@ msgstr "仅 IPv4"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1097
 msgid "IPv6"
 msgstr "IPv6"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1506
+msgid "IPv6 IP-s"
+msgstr "IPv6 地址"
 
 #: htdocs/luci-static/resources/homeproxy.js:21
 msgid "IPv6 only"
@@ -1279,6 +1309,7 @@ msgstr "LAN IP 策略"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:943
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1071
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1330
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1492
 #: htdocs/luci-static/resources/view/homeproxy/node.js:457
 #: htdocs/luci-static/resources/view/homeproxy/server.js:160
 msgid "Label"
@@ -1309,6 +1340,7 @@ msgstr "分配给接口的 IP（v4 或 v6）地址前缀列表。"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:132
 #: htdocs/luci-static/resources/view/homeproxy/client.js:161
 #: htdocs/luci-static/resources/view/homeproxy/client.js:503
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1526
 msgid "List of nodes to test."
 msgstr "要测试的节点列表。"
 
@@ -1360,6 +1392,10 @@ msgstr "日志文件不存在。"
 #: htdocs/luci-static/resources/view/homeproxy/status.js:184
 msgid "Log is empty."
 msgstr "日志为空。"
+
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1511
+msgid "MAC-s"
+msgstr "MAC 地址"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1014
 msgid "MTU"
@@ -1531,8 +1567,8 @@ msgid ""
 "Maximum multiplexed streams in a connection before opening a new connection."
 "<br/>Conflict with <code>%s</code> and <code>%s</code>."
 msgstr ""
-"在打开新连接之前，连接中的最大多路复用流数量。与 <code>%s</code> 和 <code>"
-"%s</code> 冲突。"
+"在打开新连接之前，连接中的最大多路复用流数量。与 <code>%s</code> 和 "
+"<code>%s</code> 冲突。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1056
 msgid "Maximum streams"
@@ -1650,6 +1686,7 @@ msgid "No valid share link found."
 msgstr "找不到有效分享链接。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:425
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1518
 #: htdocs/luci-static/resources/view/homeproxy/node.js:431
 msgid "Node"
 msgstr "节点"
@@ -1884,17 +1921,17 @@ msgid ""
 "default in v2ray and cannot be disabled)."
 msgstr "协议参数。 如启用会随机浪费流量（在 v2ray 中默认启用并且无法禁用）。"
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1488
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1574
 msgid "Proxy Domain List"
 msgstr "代理域名列表"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1443
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1472
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1558
 msgid "Proxy IPv4 IP-s"
 msgstr "代理 IPv4 地址"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1446
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1475
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1561
 msgid "Proxy IPv6 IP-s"
 msgstr "代理 IPv6 地址"
 
@@ -2492,6 +2529,7 @@ msgstr "测试 URL"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:138
 #: htdocs/luci-static/resources/view/homeproxy/client.js:167
 #: htdocs/luci-static/resources/view/homeproxy/client.js:536
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1540
 msgid "Test interval"
 msgstr "测试间隔"
 
@@ -2502,6 +2540,7 @@ msgstr "测试间隔时间必须小于或等于空闲超时时间。"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:144
 #: htdocs/luci-static/resources/view/homeproxy/client.js:173
 #: htdocs/luci-static/resources/view/homeproxy/client.js:552
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1547
 msgid "Test tolerance"
 msgstr "测试容差"
 
@@ -2684,12 +2723,14 @@ msgstr "上游出站的标签。<br/>启用时，其他拨号字段将被忽略�
 #: htdocs/luci-static/resources/view/homeproxy/client.js:139
 #: htdocs/luci-static/resources/view/homeproxy/client.js:168
 #: htdocs/luci-static/resources/view/homeproxy/client.js:537
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1541
 msgid "The test interval in seconds."
 msgstr "测试间隔时间（单位：秒）。"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:145
 #: htdocs/luci-static/resources/view/homeproxy/client.js:174
 #: htdocs/luci-static/resources/view/homeproxy/client.js:553
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1548
 msgid "The test tolerance in milliseconds."
 msgstr "测试容差时间（单位：毫秒）。"
 
@@ -2831,12 +2872,14 @@ msgstr "UDP 超时"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:124
 #: htdocs/luci-static/resources/view/homeproxy/client.js:153
 #: htdocs/luci-static/resources/view/homeproxy/client.js:427
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1519
 msgid "URLTest"
 msgstr "URLTest"
 
 #: htdocs/luci-static/resources/view/homeproxy/client.js:131
 #: htdocs/luci-static/resources/view/homeproxy/client.js:160
 #: htdocs/luci-static/resources/view/homeproxy/client.js:502
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1525
 msgid "URLTest nodes"
 msgstr "URLTest 节点"
 
@@ -2961,7 +3004,9 @@ msgstr "用户密钥"
 msgid ""
 "User keys for multi-user authentication. Format: <code>userkey</code> or "
 "<code>name:userkey</code>."
-msgstr "用于多用户认证的用户密钥。格式：<code>userkey</code> 或 <code>name:userkey</code>。"
+msgstr ""
+"用于多用户认证的用户密钥。格式：<code>userkey</code> 或 <code>name:userkey</"
+"code>。"
 
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1463
 msgid "User-Agent"
@@ -2987,7 +3032,7 @@ msgstr "VMess"
 msgid "WAN DNS (read from interface)"
 msgstr "WAN DNS（从接口获取）"
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1470
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1556
 msgid "WAN IP Policy"
 msgstr "WAN IP 策略"
 
@@ -3081,6 +3126,7 @@ msgstr "gVisor"
 #: htdocs/luci-static/resources/view/homeproxy/client.js:230
 #: htdocs/luci-static/resources/view/homeproxy/client.js:510
 #: htdocs/luci-static/resources/view/homeproxy/client.js:1363
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1534
 #: htdocs/luci-static/resources/view/homeproxy/node.js:525
 #: htdocs/luci-static/resources/view/homeproxy/node.js:1215
 #: htdocs/luci-static/resources/view/homeproxy/server.js:237
@@ -3191,8 +3237,8 @@ msgstr "有效网址"
 msgid "valid base64 key with %d characters"
 msgstr "包含 %d 个字符的有效 base64 密钥"
 
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1513
-#: htdocs/luci-static/resources/view/homeproxy/client.js:1545
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1599
+#: htdocs/luci-static/resources/view/homeproxy/client.js:1631
 msgid "valid hostname"
 msgstr "有效主机名"
 
