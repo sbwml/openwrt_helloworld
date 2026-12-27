@@ -10,7 +10,7 @@
     <h1>Error 503 Backend.max_conn reached</h1>
     <p>Backend.max_conn reached</p>
     <h3>Error 54113</h3>
-    <p>Details: cache-bur-kbur8200172-BUR 1798376455 4236245673</p>
+    <p>Details: cache-bur-kbur8200172-BUR 1798380059 4259684566</p>
     <hr>
     <p>Varnish cache server</p>
   </body>
