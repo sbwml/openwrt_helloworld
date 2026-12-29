@@ -1,5 +1,5 @@
 diff --git a/luci-app-ssr-plus/Makefile b/luci-app-ssr-plus/Makefile
-index 41b9af7..3dff6b0 100644
+index 4d45d04..bebcb9d 100644
 --- a/luci-app-ssr-plus/Makefile
 +++ b/luci-app-ssr-plus/Makefile
 @@ -55,6 +55,7 @@ LUCI_DEPENDS:= \
